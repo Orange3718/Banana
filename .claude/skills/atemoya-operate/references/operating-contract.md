@@ -22,7 +22,7 @@
 
 ## 현재 상시 작업
 
-없음. 남은 LaunchAgent는 `com.atemoya.remote-access-keepalive`(Tailscale 실행 + `caffeinate -ims`) 하나이며, 원격 세션을 위한 절전 방지 용도다.
+없음. 남은 LaunchAgent는 `com.atemoya.remote-access-keepalive`(`caffeinate -ims`만 실행, 2026-12-05에 Tailscale 실행 제거) 하나이며, 원격 세션을 위한 절전 방지 용도다.
 
 중지한 작업의 plist 위치:
 
