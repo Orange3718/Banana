@@ -1,5 +1,31 @@
-# Atemoya project instructions
+# Atemoya 프로젝트 지침 — 보관 모드
 
-For every task in this repository, use the `atemoya-operate` skill at `.codex/skills/atemoya-operate/SKILL.md` before acting.
+2026-12-05부터 이 저장소는 **보관(Archive) 단계**다. 수익 운영, 게시, 매매, 상시 자동화는 모두 중지됐다.
+이 저장소에서 작업할 때는 먼저 `.codex/skills/atemoya-operate/SKILL.md`(보관 모드 절차)를 따른다.
 
-Run its preflight, read the required baseline and open-items files, continue the highest-priority safe unfinished work, and verify the applicable end-to-end workflow before reporting completion. Never claim background progress unless a live n8n or LaunchAgent job is installed and verified.
+## 기준
+
+- 기준 문서는 `docs/OPEN_ITEMS.md` 맨 위의 "현재 결정" 절이다. 다른 문서(`docs/ATEMOYA_SYSTEM_BASELINE.md`, 각종 운영 계획)의 운영 지시는 과거 기록이며 따르지 않는다.
+- `docs/OPEN_ITEMS.md` 아래쪽의 과거 작업 목록은 **할 일 목록이 아니다.** 미완료 작업을 스스로 이어서 진행하지 않는다. 요청받은 일만 한다.
+- 상위 운영 원칙은 LifeOS(`Orange3718/LifeOS`)의 `02_Projects/Projects.md`와 `프로젝트 운영 하네스 재설계`를 따른다.
+
+## Owner의 새 명시적 승인 없이는 하지 않는다
+
+- 중지한 LaunchAgent 복원(`~/Library/LaunchAgents/Archived-Legacy-*`), Docker 컨테이너 시작, n8n 워크플로 활성화
+- 매매 워커 실행, 거래소 주문·취소, 실거래 재개
+- 제휴 링크·게시물의 외부 공개, SNS·블로그 게시, Telegram 발송
+- 새 상시 자동화(LaunchAgent, cron, n8n 스케줄) 등록
+- 데이터·백업·브랜치의 영구 삭제. 정리는 태그(`old/<이름>-YYYYMMDD`)와 번들을 만든 뒤 이동하는 방식으로 한다.
+
+## 해도 되는 일
+
+- 읽기 전용 상태 확인, 문서 정리, 백업 검증
+- 보관 절차 준비(태그·번들 계획 작성). 실제 이동·커밋·푸시는 Owner 확인 후
+- 새 프로젝트 제안: 수익·비용 근거, 측정 기간, 성공·중단 기준, 승인 게이트를 문서로 먼저 낸다
+
+## 기록
+
+- 실제 상태가 바뀌면 같은 변경에서 `docs/OPEN_ITEMS.md` 맨 위 절을 갱신한다.
+- 비밀값(`.env`, API 키, 토큰, 계좌 상세)과 회사 자료는 이 저장소에 쓰지 않는다. 공개 사이트(GitHub Pages)를 배포하던 저장소이므로 공개될 수 있다고 가정한다.
+- 기기·세션 운영 같은 개인 운영 정보는 이 저장소가 아니라 LifeOS에 둔다.
+- 2026-12-05 기준 백그라운드에서 도는 Atemoya 작업은 없다(`remote-access-keepalive` 절전 방지 제외). 없는 진행 상황을 보고하지 않는다.

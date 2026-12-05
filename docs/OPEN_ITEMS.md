@@ -1,10 +1,17 @@
 # Atemoya 미결 작업 정리
 
+## 현재 결정 — 2026-12-05 Atemoya 종료·보관
+
+- Atemoya는 개발·실험 위주로 끝났고 운영으로 이어지지 않았다. 더 운영하지 않고 보관한다. 이 저장소의 지침(`AGENTS.md`, `atemoya-operate` 스킬)은 보관 모드로 바꿨다.
+- 이 저장소 밖의 예전 체크아웃·운영 폴더는 삭제 없이 `~/old/2026-12-05-atemoya/`로 옮겼다(안내: 그 폴더의 `README.md`). Docker Desktop도 종료했다.
+- 개인 운영 기준(기기·세션 운영, 새 프로젝트 시작 템플릿, 전체 분류)은 LifeOS 저장소에 있다.
+- Owner만 할 수 있는 일: 업비트·바이낸스 API 키 삭제 또는 비활성화, Telegram 봇 정리, 거래소 포지션 확인, iMac 전원 끄고 초기화, GitHub Pages 공개 사이트 유지 여부 결정.
+
 ## 현재 결정 — 2026-12-05 매매 자동화 중지
 
 - 개인 매매 워커 3개를 중지하고 LaunchAgent plist를 `~/Library/LaunchAgents/Archived-Legacy-20261205-trading/`로 옮겼다: `upbit-worker`(실주문 모드였음), `binance-live`, `paper`. 재가동하지 않는다.
 - 거래소의 열린 포지션·주문은 조회도 변경도 하지 않았다. 봇이 관리하지 않으므로 Owner가 거래소 앱에서 직접 확인해야 한다(미확인).
-- 시세 수집기 2개와 대시보드 API는 데이터 읽기 전용이라 계속 실행 중이다. 워치독은 대시보드 API만 재시작하며 매매 워커는 되살리지 않는다.
+- 같은 날 나머지 서비스도 모두 종료했다(Owner 지시): 시세 수집기 2개, 대시보드 API(0.0.0.0:8766), `ops-watchdog`, `local-llm-status`, `banana-preview`(0.0.0.0:4174), `ollama`, `start-services`, `daily-backup`. plist는 `~/Library/LaunchAgents/Archived-Legacy-20261205-services/`에 있다. Docker 컨테이너 3개(`atemoya-postgres`, `atemoya-n8n`, `atemoya-webhook-proxy`)는 `docker stop`만 했고 삭제하지 않았다(데이터 보존). 남긴 것은 `remote-access-keepalive`(Tailscale 실행 + `caffeinate`) 하나다: 종료하면 이 Mac이 잠들어 원격 접속이 끊길 수 있다. Docker Desktop 앱과 로그인 항목은 건드리지 않았다(미확인).
 - 중지 직전 상태와 전체 백업(Git 번들, 폴더 압축본, DB 스냅샷)은 `~/Backups/migration-20261205/`에 있다. `.env`와 n8n 암호화 키는 제외했으며 별도 보관이 필요하다.
 - `daily-backup`의 새벽 실패 원인은 Docker 미기동이었다. 2026-12-05에 스크립트를 고쳤다: Docker를 최대 10분 기다리고, 실패하면 불완전한 백업 폴더를 지운다. 14일 보관 정책도 `find -delete`가 내용 있는 폴더를 못 지우던 문제를 `rm -rf`로 고쳤고 14일 초과 백업 141개를 삭제했다(916MB→127MB). 수동 실행은 종료 코드 0, 체크섬 OK. launchd의 마지막 종료 코드 1은 다음 새벽 실행 뒤 갱신된다(미확인).
 - 종료한 사업의 LaunchAgent 4개(`autopilot-publisher`, `prepublish-gate`, `trend-radar`, `command-center`)를 중지(bootout)하고 plist를 `~/Library/LaunchAgents/Archived-Legacy-20261205-business/`로 옮겼다. 재가동하지 않는다. `banana-preview`(포트 4174, 0.0.0.0 바인딩)는 아직 실행 중이며 처리는 Owner 결정 대기다.

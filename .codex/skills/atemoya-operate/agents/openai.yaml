@@ -1,4 +1,4 @@
 interface:
-  display_name: "Atemoya 운영"
-  short_description: "Atemoya 자동화 상태를 읽고 다음 작업을 끝까지 운영"
-  default_prompt: "Use $atemoya-operate to inspect the Atemoya baseline, verify live automation, and continue the highest-priority unfinished work."
+  display_name: "Atemoya 보관 모드"
+  short_description: "Atemoya 보관 상태를 읽기 전용으로 확인하고 요청받은 정리만 수행"
+  default_prompt: "Use $atemoya-operate to run the read-only preflight, read the top of docs/OPEN_ITEMS.md, and do only what the user asked. Do not restart services, trade, or publish."
