@@ -1,11 +1,21 @@
 # Atemoya 미결 작업 정리
 
+## 현재 결정 — 2026-12-05 보관 정리 남은 항목
+
+시작 전 preflight `verdict=ARCHIVED_OK`(예상 밖 LaunchAgent·컨테이너·리스닝 포트 없음)를 확인했다. 항목마다 Owner가 정했다.
+
+- 원격 브랜치 — 처리함: `main` 외 20개 브랜치마다 주석 태그 `old/<브랜치>-20261205`를 만들어 GitHub에 올렸고, 원격 태그가 각 브랜치와 같은 커밋인지 확인한 뒤 원격 브랜치 20개를 지웠다. 지금 원격 브랜치는 `main`뿐이다. 이때 열려 있던 PR #4(`feat/trading-reliability-20260928`, 미병합)가 자동으로 닫혔다. 되살리려면 태그에서 브랜치를 다시 만든다. 태그까지 담은 전체 번들은 `~/Backups/banana-branches-20261205/Banana-all-20261205.bundle`이다(`git bundle verify` 통과, `SHA256SUMS.txt` 있음).
+- GitHub Pages — 중단 결정: 이 변경에서 배포 워크플로 `.github/workflows/pages.yml`을 지웠다. 이제 `main`에 푸시해도 사이트를 다시 배포하지 않는다. 이미 배포된 사이트는 아직 공개 중이다(2026-12-05 HTTP 200). 사이트를 내리는 일은 Owner가 GitHub 웹 Settings → Pages에서 한다. 이 Mac은 `gh` 로그인이 안 돼 있다.
+- `~/old/2026-12-05-atemoya/AtemoyaModels`(17G) — 유지 결정: 디스크 여유가 838G라 지우지 않는다. 공간이 부족해지면 삭제 후보다.
+- ChatGPT — 처리함: Owner가 데이터 내보내기를 마쳤다. `~/.codex/.chatgpt-projects`는 캐시가 아니라 작업 파일 1,785개(57M)였고 12/5 백업에 없었다. 그래서 삭제하지 않고 `~/old/2026-12-05-atemoya/chatgpt-projects`로 옮겼다(이동 전후 파일 수 같음). ChatGPT 앱(Codex 포함)은 종료한 뒤 휴지통으로 옮겼다. 휴지통을 비우기 전까지 되돌릴 수 있다. 앱 설정·캐시 폴더는 건드리지 않았다.
+- 원격 접속 — 안내함, 끄기는 Owner 몫(보류): Owner는 Claude 앱과 화면 공유(VNC)를 쓴다. 화면 공유·원격 관리(포트 5900·3283)는 그대로 둔다. 안 쓰는 Chrome 원격 데스크톱(설치됨, 호스트 꺼짐)은 Mac 앞에서 `/Applications/Chrome Remote Desktop Host Uninstaller.app`으로 지운다. Tailscale(현재 stopped)도 안 쓴다. 다만 `remote-access-keepalive`가 로그인할 때 Tailscale 앱을 띄우는 부분(`open -gja Tailscale`)은 아직 그대로다.
+
 ## 현재 결정 — 2026-12-05 Atemoya 종료·보관
 
 - Atemoya는 개발·실험 위주로 끝났고 운영으로 이어지지 않았다. 더 운영하지 않고 보관한다. 이 저장소의 지침(`AGENTS.md`, `atemoya-operate` 스킬)은 보관 모드로 바꿨다.
 - 이 저장소 밖의 예전 체크아웃·운영 폴더는 삭제 없이 `~/old/2026-12-05-atemoya/`로 옮겼다(안내: 그 폴더의 `README.md`). Docker Desktop도 종료했다.
 - 개인 운영 기준(기기·세션 운영, 새 프로젝트 시작 템플릿, 전체 분류)은 LifeOS 저장소에 있다.
-- Owner만 할 수 있는 일: 업비트·바이낸스 API 키 삭제 또는 비활성화, Telegram 봇 정리, 거래소 포지션 확인, iMac 전원 끄고 초기화, GitHub Pages 공개 사이트 유지 여부 결정.
+- Owner만 할 수 있는 일: 업비트·바이낸스 API 키 삭제 또는 비활성화, Telegram 봇 정리, 거래소 포지션 확인, iMac 전원 끄고 초기화, GitHub Pages 사이트 끄기(Settings → Pages, 중단은 위 절에서 결정함).
 
 ## 현재 결정 — 2026-12-05 매매 자동화 중지
 
