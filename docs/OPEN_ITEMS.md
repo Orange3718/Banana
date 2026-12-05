@@ -6,7 +6,8 @@
 - 거래소의 열린 포지션·주문은 조회도 변경도 하지 않았다. 봇이 관리하지 않으므로 Owner가 거래소 앱에서 직접 확인해야 한다(미확인).
 - 시세 수집기 2개와 대시보드 API는 데이터 읽기 전용이라 계속 실행 중이다. 워치독은 대시보드 API만 재시작하며 매매 워커는 되살리지 않는다.
 - 중지 직전 상태와 전체 백업(Git 번들, 폴더 압축본, DB 스냅샷)은 `~/Backups/migration-20261205/`에 있다. `.env`와 n8n 암호화 키는 제외했으며 별도 보관이 필요하다.
-- `daily-backup`의 새벽 실패 원인은 Docker 미기동이었다. 스크립트가 Docker를 기다리도록 고치는 것은 미결이다.
+- `daily-backup`의 새벽 실패 원인은 Docker 미기동이었다. 2026-12-05에 스크립트를 고쳤다: Docker를 최대 10분 기다리고, 실패하면 불완전한 백업 폴더를 지운다. 14일 보관 정책도 `find -delete`가 내용 있는 폴더를 못 지우던 문제를 `rm -rf`로 고쳤고 14일 초과 백업 141개를 삭제했다(916MB→127MB). 수동 실행은 종료 코드 0, 체크섬 OK. launchd의 마지막 종료 코드 1은 다음 새벽 실행 뒤 갱신된다(미확인).
+- 종료한 사업의 LaunchAgent 4개(`autopilot-publisher`, `prepublish-gate`, `trend-radar`, `command-center`)를 중지(bootout)하고 plist를 `~/Library/LaunchAgents/Archived-Legacy-20261205-business/`로 옮겼다. 재가동하지 않는다. `banana-preview`(포트 4174, 0.0.0.0 바인딩)는 아직 실행 중이며 처리는 Owner 결정 대기다.
 
 ## 현재 결정 — 2026-11-02
 
