@@ -1,7 +1,7 @@
 # Atemoya 프로젝트 지침 — 보관 모드
 
 2026-12-05부터 이 저장소는 **보관(Archive) 단계**다. 수익 운영, 게시, 매매, 상시 자동화는 모두 중지됐다.
-이 저장소에서 작업할 때는 먼저 `.codex/skills/atemoya-operate/SKILL.md`(보관 모드 절차)를 따른다.
+이 저장소에서 작업할 때는 먼저 `.claude/skills/atemoya-operate/SKILL.md`(보관 모드 절차)를 따른다.
 
 ## 기준
 
