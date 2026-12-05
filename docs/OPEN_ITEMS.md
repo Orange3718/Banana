@@ -8,7 +8,7 @@
 - GitHub Pages — 중단 결정: 이 변경에서 배포 워크플로 `.github/workflows/pages.yml`을 지웠다. 이제 `main`에 푸시해도 사이트를 다시 배포하지 않는다. 이미 배포된 사이트는 아직 공개 중이다(2026-12-05 HTTP 200). 사이트를 내리는 일은 Owner가 GitHub 웹 Settings → Pages에서 한다. 이 Mac은 `gh` 로그인이 안 돼 있다.
 - `~/old/2026-12-05-atemoya/AtemoyaModels`(17G) — 유지 결정: 디스크 여유가 838G라 지우지 않는다. 공간이 부족해지면 삭제 후보다.
 - ChatGPT — 처리함: Owner가 데이터 내보내기를 마쳤다. `~/.codex/.chatgpt-projects`는 캐시가 아니라 작업 파일 1,785개(57M)였고 12/5 백업에 없었다. 그래서 삭제하지 않고 `~/old/2026-12-05-atemoya/chatgpt-projects`로 옮겼다(이동 전후 파일 수 같음). ChatGPT 앱(Codex 포함)은 종료한 뒤 휴지통으로 옮겼다. 휴지통을 비우기 전까지 되돌릴 수 있다. 앱 설정·캐시 폴더는 건드리지 않았다.
-- 원격 접속 — 안내함, 끄기는 Owner 몫(보류): Owner는 Claude 앱과 화면 공유(VNC)를 쓴다. 화면 공유·원격 관리(포트 5900·3283)는 그대로 둔다. 안 쓰는 Chrome 원격 데스크톱(설치됨, 호스트 꺼짐)은 Mac 앞에서 `/Applications/Chrome Remote Desktop Host Uninstaller.app`으로 지운다. Tailscale(현재 stopped)도 안 쓴다. 다만 `remote-access-keepalive`가 로그인할 때 Tailscale 앱을 띄우는 부분(`open -gja Tailscale`)은 아직 그대로다.
+- 원격 접속 — 안내함, 끄기는 Owner 몫(보류): Owner는 Claude 앱과 화면 공유(VNC)를 쓴다. 화면 공유·원격 관리(포트 5900·3283)는 그대로 둔다. 안 쓰는 Chrome 원격 데스크톱(설치됨, 호스트 꺼짐)은 Mac 앞에서 `/Applications/Chrome Remote Desktop Host Uninstaller.app`으로 지운다. Tailscale(현재 stopped)도 안 쓴다. Owner 승인으로 `remote-access-keepalive`에서 Tailscale 앱을 띄우는 부분(`open -gja Tailscale`)을 뺐다. 이제 `caffeinate -ims`만 실행한다. 다시 로드한 뒤 상태 running, 절전 방지 assertion 유지, Tailscale 앱 미실행, preflight `ARCHIVED_OK`를 확인했다. 원래 plist는 `~/Backups/keepalive-20261205/`에 있다. Tailscale 앱 제거는 Owner가 Mac 앞에서 한다(보류).
 
 ## 현재 결정 — 2026-12-05 Atemoya 종료·보관
 
